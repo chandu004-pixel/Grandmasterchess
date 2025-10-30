@@ -65,6 +65,15 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        chess: {
+          light: 'hsl(var(--chess-light-square))',
+          dark: 'hsl(var(--chess-dark-square))',
+          'white-piece': 'hsl(var(--chess-white-piece))',
+          'black-piece': 'hsl(var(--chess-black-piece))',
+          selection: 'hsl(var(--chess-selection))',
+          'move-indicator': 'hsl(var(--chess-move-indicator))',
+          'capture-indicator': 'hsl(var(--chess-capture-indicator))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
