@@ -112,7 +112,7 @@ const ChessGame: React.FC = () => {
   return (
     <div className="flex flex-col items-center gap-4">
         <div className="text-center p-4 rounded-lg bg-secondary shadow-md w-full max-w-md">
-            <h1 className="text-2xl font-bold text-primary font-headline">Local Chess Titans</h1>
+            <h1 className="text-2xl font-bold text-primary font-headline">Grandmaster Chess</h1>
             <p className="text-lg text-muted-foreground mt-1">{status}</p>
         </div>
       <ChessBoard

@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Local Chess Titans',
+  title: 'Grandmaster Chess',
   description: 'A local two-player chess game.',
 };
 
