@@ -35,29 +35,68 @@
 
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { parseFEN, getValidMoves, generateFEN } from '@/lib/chess-logic';
-import type { Piece, PieceColor } from '@/types/chess';
+import type { Piece, PieceColor, GameStatus } from '@/types/chess';
 import ChessBoard from './ChessBoard';
+import Timer from './Timer';
 import { useToast } from "@/hooks/use-toast";
 
 const INITIAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const INITIAL_TIME = 600; // 10 minutes in seconds
 
 const ChessGame: React.FC = () => {
   const [board, setBoard] = useState<(Piece | null)[]>([]);
   const [turn, setTurn] = useState<PieceColor>('w');
   const [selectedSquare, setSelectedSquare] = useState<number | null>(null);
   const [validMoves, setValidMoves] = useState<number[]>([]);
-  const [status, setStatus] = useState("White to Move");
+  const [status, setStatus] = useState<GameStatus>("White to Move");
+  const [time, setTime] = useState({ w: INITIAL_TIME, b: INITIAL_TIME });
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+
   const { toast } = useToast();
 
-  useEffect(() => {
+  const resetGame = () => {
     const { board: initialBoard, turn: initialTurn } = parseFEN(INITIAL_FEN);
     setBoard(initialBoard);
     setTurn(initialTurn);
+    setSelectedSquare(null);
+    setValidMoves([]);
+    setStatus("White to Move");
+    setTime({ w: INITIAL_TIME, b: INITIAL_TIME });
+    if(timerRef.current) clearInterval(timerRef.current);
+  };
+
+  useEffect(() => {
+    resetGame();
   }, []);
 
+  useEffect(() => {
+    if (status !== "White to Move" && status !== "Black to Move") {
+      if (timerRef.current) clearInterval(timerRef.current);
+      return;
+    }
+
+    timerRef.current = setInterval(() => {
+      setTime(prevTime => {
+        const newTime = { ...prevTime };
+        if (newTime[turn] > 0) {
+          newTime[turn] -= 1;
+        } else {
+          setStatus(turn === 'w' ? "Black Wins on Time!" : "White Wins on Time!");
+          if(timerRef.current) clearInterval(timerRef.current);
+        }
+        return newTime;
+      });
+    }, 1000);
+
+    return () => {
+      if(timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [turn, status]);
+
   const handleSquareClick = (index: number) => {
+    if (status !== "White to Move" && status !== "Black to Move") return;
     const piece = board[index];
 
     if (selectedSquare !== null) {
@@ -96,14 +135,6 @@ const ChessGame: React.FC = () => {
     }
   };
 
-  const resetGame = () => {
-    const { board: initialBoard, turn: initialTurn } = parseFEN(INITIAL_FEN);
-    setBoard(initialBoard);
-    setTurn(initialTurn);
-    setSelectedSquare(null);
-    setValidMoves([]);
-    setStatus("White to Move");
-  };
 
   if (!board.length) {
     return <div>Loading...</div>;
@@ -111,10 +142,16 @@ const ChessGame: React.FC = () => {
 
   return (
     <div className="flex flex-col items-center gap-4">
-        <div className="text-center p-4 rounded-lg bg-secondary shadow-md w-full max-w-md">
+      <div className="w-full max-w-md flex justify-between items-center p-4 rounded-lg bg-secondary shadow-md">
+        <div className="text-left">
             <h1 className="text-2xl font-bold text-primary font-headline">Grandmaster Chess</h1>
             <p className="text-lg text-muted-foreground mt-1">{status}</p>
         </div>
+        <div className="flex gap-4">
+            <Timer time={time.w} />
+            <Timer time={time.b} />
+        </div>
+      </div>
       <ChessBoard
         board={board}
         onSquareClick={handleSquareClick}
