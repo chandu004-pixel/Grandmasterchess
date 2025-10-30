@@ -21,25 +21,43 @@ const ChessBoard: React.FC<ChessBoardProps> = ({
     return validMoves.includes(index) && board[index] !== null;
   };
 
-  return (
-    <div className="grid grid-cols-8 grid-rows-8 w-[calc(100vw-2rem)] h-[calc(100vw-2rem)] sm:w-[640px] sm:h-[640px] md:w-[720px] md:h-[720px] lg:w-[800px] lg:h-[800px] border-2 border-chess-dark shadow-2xl">
-      {board.map((piece, index) => {
-        const row = Math.floor(index / 8);
-        const col = index % 8;
-        const isLight = (row + col) % 2 !== 0;
+  const ranks = ['8', '7', '6', '5', '4', '3', '2', '1'];
+  const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
-        return (
-          <ChessSquare
-            key={index}
-            piece={piece}
-            isLight={isLight}
-            onClick={() => onSquareClick(index)}
-            isSelected={selectedSquare === index}
-            isMove={validMoves.includes(index) && !isCaptureMove(index)}
-            isCapture={isCaptureMove(index)}
-          />
-        );
-      })}
+  return (
+    <div className="relative w-[calc(100vw-2rem)] h-[calc(100vw-2rem)] sm:w-[640px] sm:h-[640px] md:w-[720px] md:h-[720px] lg:w-[800px] lg:h-[800px)]">
+      {/* Ranks (numbers) */}
+      <div className="absolute -left-6 top-0 bottom-0 flex flex-col justify-around text-muted-foreground font-bold">
+        {ranks.map(rank => (
+          <span key={rank} className="flex h-[12.5%] items-center">{rank}</span>
+        ))}
+      </div>
+      {/* Files (letters) */}
+      <div className="absolute -bottom-6 left-0 right-0 flex justify-around text-muted-foreground font-bold">
+        {files.map(file => (
+            <span key={file} className="flex w-[12.5%] justify-center">{file}</span>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-8 grid-rows-8 w-full h-full border-2 border-chess-dark shadow-2xl">
+        {board.map((piece, index) => {
+          const row = Math.floor(index / 8);
+          const col = index % 8;
+          const isLight = (row + col) % 2 !== 0;
+
+          return (
+            <ChessSquare
+              key={index}
+              piece={piece}
+              isLight={isLight}
+              onClick={() => onSquareClick(index)}
+              isSelected={selectedSquare === index}
+              isMove={validMoves.includes(index) && !isCaptureMove(index)}
+              isCapture={isCaptureMove(index)}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 };
