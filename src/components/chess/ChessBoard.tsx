@@ -25,7 +25,7 @@ const ChessBoard: React.FC<ChessBoardProps> = ({
   const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
   return (
-    <div className="relative w-[calc(100vw-2rem)] h-[calc(100vw-2rem)] sm:w-[640px] sm:h-[640px] md:w-[720px] md:h-[720px] lg:w-[800px] lg:h-[800px)]">
+    <div className="relative w-[calc(100vw-4rem)] h-[calc(100vw-4rem)] sm:w-[640px] sm:h-[640px] md:w-[720px] md:h-[720px] lg:w-[800px] lg:h-[800px] p-4 bg-chess-dark rounded-lg shadow-2xl">
       {/* Ranks (numbers) */}
       <div className="absolute -left-6 top-0 bottom-0 flex flex-col justify-around text-muted-foreground font-bold">
         {ranks.map(rank => (
@@ -39,7 +39,7 @@ const ChessBoard: React.FC<ChessBoardProps> = ({
         ))}
       </div>
 
-      <div className="grid grid-cols-8 grid-rows-8 w-full h-full border-2 border-chess-dark shadow-2xl">
+      <div className="grid grid-cols-8 grid-rows-8 w-full h-full shadow-inner">
         {board.map((piece, index) => {
           const row = Math.floor(index / 8);
           const col = index % 8;
