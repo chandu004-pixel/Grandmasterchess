@@ -6,4 +6,16 @@ export interface Piece {
   color: PieceColor;
 }
 
-export type GameStatus = "White to Move" | "Black to Move" | "Checkmate" | "Stalemate" | "White Wins on Time!" | "Black Wins on Time!";
+export type GameStatus = 
+    | "White to Move" 
+    | "Black to Move" 
+    | "Checkmate! White Wins!"
+    | "Checkmate! Black Wins!"
+    | "Stalemate! It's a Draw!"
+    | "White Wins on Time!" 
+    | "Black Wins on Time!";
+
+export interface CastlingRights {
+    w: { k: boolean; q: boolean };
+    b: { k: boolean; q: boolean };
+}
